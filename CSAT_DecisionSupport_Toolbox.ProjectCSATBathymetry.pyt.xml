@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <tool name="ProjectCSATBathymetry" displayname="2 - Project Future Bathymetry (What-If Dredge Date)" toolboxalias="csat_supplemental">
+    <summary>Projects channel bathymetry forward to a target contract or decision date using CSAT's Equation 18 math: Projected_Z = min(Current_Z + Rate_ftPerYr * (Days / 365), 0). Accepts either a CSAT Last Survey .tif or a new .XYZ surface created by Tool 1.</summary>
+    <parameters>
+      <param name="cur_ras" displayname="Current Bathymetry Raster (CSAT 'Last Surveys\[Reach].tif' or Tool 1 Output)" type="Required" direction="Input">
+        <dialogReference>Select the starting bathymetry raster representing current conditions. This can be CSAT's standard 'Last Surveys\[Reach].tif' output OR a freshly gridded .XYZ survey raster created by Tool 1.</dialogReference>
+      </param>
+      <param name="rate_ras" displayname="CSAT Shoaling Rate Raster ('Shoaling Rates\[Reach].tif' in ft/yr)" type="Required" direction="Input">
+        <dialogReference>Select CSAT's 'Shoaling Rates\[Reach].tif' raster for this reach. CSAT stores shoaling rates in feet per year (ft/yr), where positive values indicate shoaling (sediment accumulation) and negative values indicate scour.</dialogReference>
+      </param>
+      <param name="mode" displayname="Specify Forecast Horizon By" type="Required" direction="Input">
+        <dialogReference>Choose whether to enter a simple count of days (e.g., 180 days) OR pick the Current Survey Date and Target Decision/Dredge Date from calendar widgets so the tool calculates the exact days automatically.</dialogReference>
+      </param>
+      <param name="days" displayname="Days to Project Forward" type="Optional" direction="Input">
+        <dialogReference>Number of days between the current survey and the future target decision/dredge date (e.g., 180 days = ~6 months; 365 days = 1 year).</dialogReference>
+      </param>
+      <param name="survey_date" displayname="Current Survey Date" type="Optional" direction="Input">
+        <dialogReference>The date the current bathymetry survey was collected (used as the start date when calculating elapsed days to the Target Date).</dialogReference>
+      </param>
+      <param name="target_date" displayname="Target Decision / Dredge Date" type="Optional" direction="Input">
+        <dialogReference>The future date you want to project channel conditions to (e.g., planned dredge contract start date or environmental work window).</dialogReference>
+      </param>
+      <param name="cap_rate" displayname="Cap Extreme Pixel Shoaling Rates at 10.0 ft/yr (Matches CSAT Forecast Rule)" type="Optional" direction="Input">
+        <dialogReference>Recommended (Checked). In CSAT v2.6.4 source code, individual pixel shoaling rates are capped at 10.0 ft/yr during volume forecasting so localized sonar spikes or bedform edges do not create unrealistic pinnacles over multi-month projections.</dialogReference>
+      </param>
+      <param name="allow_scour" displayname="Allow Negative Shoaling (Scour) Pixels During Projection" type="Optional" direction="Input">
+        <dialogReference>When checked (matches CSAT default), pixels with negative shoaling rates (scour) are allowed to deepen over time. Uncheck this box if you want a conservative projection where scour rates are set to 0 (so pixels can only shoal or stay flat, never deepen).</dialogReference>
+      </param>
+      <param name="out_proj" displayname="Output Projected Bathymetry Raster (.tif)" type="Required" direction="Output">
+        <dialogReference>Output GeoTIFF path for the projected future bathymetry surface (in feet MLLW, negative down). Pass this output into Tool 3 to compute Required and Overdepth dredge volumes by polygon.</dialogReference>
+      </param>
+    </parameters>
+  </tool>
+</metadata>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <tool name="CustomVolumeAndSummary" displayname="3 - Custom Polygon Volume &amp; Decision Summary" toolboxalias="csat_supplemental">
+    <summary>Calculates Required Dredge Volume (CY), Total Volume with Paid Overdepth (CY), Shoaled Footprint Area (sq ft), and Elevation / Shoaling Rate statistics inside custom polygons (sub-reaches, berths, hotspots, or contract boxes). Outputs a formatted table to the ArcGIS message pane and saves a CSV decision summary.</summary>
+    <parameters>
+      <param name="bathy_ras" displayname="Input Bathymetry Raster (Current or Projected .tif)" type="Required" direction="Input">
+        <dialogReference>Select the bathymetry raster to evaluate. This can be a projected bathymetry raster from Tool 2, a current .XYZ surface from Tool 1, or CSAT's 'Last Surveys\[Reach].tif'.</dialogReference>
+      </param>
+      <param name="zones" displayname="Custom Polygons / Sub-Reaches / Dredge Boxes" type="Required" direction="Input">
+        <dialogReference>Select a polygon feature class or shapefile defining the areas you want summarized (e.g., NCF reaches, custom dredge contract boxes, berths, turning basins, or shoaling hotspots).</dialogReference>
+      </param>
+      <param name="zone_field" displayname="Polygon Name / ID Field" type="Required" direction="Input">
+        <dialogReference>Select the attribute field in your polygon layer that uniquely identifies each zone (e.g., 'Reach_ID', 'Reach_Name', or 'Box_Name').</dialogReference>
+      </param>
+      <param name="req_depth" displayname="Required / Authorized Maintain Depth (ft, e.g. 37 or -37)" type="Required" direction="Input">
+        <dialogReference>Enter the Required/Authorized channel maintenance depth in feet (e.g., enter 37 or -37 for a -37.0 ft MLLW channel). The tool automatically normalizes this value to a negative elevation and computes all sediment volume shallower than this plane.</dialogReference>
+      </param>
+      <param name="overdepth" displayname="Paid Overdepth / Advance Maintenance Allowance (ft, e.g. 2.0)" type="Optional" direction="Input">
+        <dialogReference>Enter the additional vertical overdepth or advance maintenance allowance in feet (e.g., 2.0 ft). If Required Depth is -37 ft and Overdepth is 2 ft, the tool reports both Required Volume (above -37 ft) and Total Dredge Volume with Overdepth (above -39 ft).</dialogReference>
+      </param>
+      <param name="rate_ras" displayname="CSAT Shoaling Rate Raster (Optional - Adds Mean/Max Rate to Table)" type="Optional" direction="Input">
+        <dialogReference>Optional: Select CSAT's 'Shoaling Rates\[Reach].tif' raster to include the Mean and Maximum annual shoaling rate (ft/yr) inside each polygon in your decision summary table.</dialogReference>
+      </param>
+      <param name="out_csv" displayname="Output Decision Summary Table (.csv)" type="Required" direction="Output">
+        <dialogReference>Output file path for the comma-separated (.csv) decision summary report, which can be opened directly in Microsoft Excel.</dialogReference>
+      </param>
+    </parameters>
+  </tool>
+</metadata>

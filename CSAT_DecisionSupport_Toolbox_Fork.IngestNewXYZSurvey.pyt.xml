@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <tool name="IngestNewXYZSurvey" displayname="1 - Update Current Surface from New .XYZ Survey (Optional)" toolboxalias="csat_supplemental">
+    <summary>Converts one or more brand-new raw .XYZ survey files (not yet included in ERDC's CSAT NetCDF package) into a 10-ft GeoTIFF surface snapped directly to your CSAT reach grid. Automatically matches CSAT's negative-elevation convention (ft MLLW) and optionally fills unsurveyed areas with CSAT's Last Survey raster.</summary>
+    <parameters>
+      <param name="xyz_files" displayname="Input New .XYZ Survey File(s)" type="Required" direction="Input">
+        <dialogReference>Select one or more raw ASCII .XYZ hydrographic survey files (space, tab, or comma delimited X, Y, Z coordinates). If you select multiple partial surveys from a multi-day survey event, they will be combined into a single composite TIN surface.</dialogReference>
+      </param>
+      <param name="csat_template" displayname="CSAT Reference Raster (Last Survey or Shoaling Rate .tif)" type="Required" direction="Input">
+        <dialogReference>Select any existing CSAT output GeoTIFF for this reach (either from 'Last Surveys\[Reach].tif' or 'Shoaling Rates\[Reach].tif'). The tool reads the State Plane coordinate system, 10-ft cell size, and pixel alignment from this raster so your new .XYZ surface aligns pixel-for-pixel with CSAT.</dialogReference>
+      </param>
+      <param name="xyz_sign" displayname="Input .XYZ Z-Value Convention" type="Required" direction="Input">
+        <dialogReference>CSAT stores channel bottoms as NEGATIVE elevations (e.g., -37.0 ft MLLW), whereas raw eHydro/HYPACK .XYZ files often store POSITIVE depths (+37.0 ft). 'Auto-detect' checks the average Z value of your .XYZ file and automatically multiplies positive depths by -1 so the output raster matches CSAT.</dialogReference>
+      </param>
+      <param name="max_edge" displayname="TIN Max Triangle Edge Length (ft)" type="Required" direction="Input">
+        <dialogReference>Maximum allowed triangle edge length (in feet) when interpolating between .XYZ survey points (CSAT User Guide Section 5.3).
+- Singlebeam cross-section surveys (e.g. 100-200 ft line spacing): Use 200-300 ft (default = 250 ft).
+- High-density Multibeam surveys: Use 20-50 ft.
+- Enter 0 to skip edge delineation entirely.
+If set smaller than the survey line spacing, the tool automatically recovers so triangles between transects are not completely deleted.</dialogReference>
+      </param>
+      <param name="fill_gaps" displayname="Fill Unsurveyed Gaps Using CSAT Last Survey Raster?" type="Optional" direction="Input">
+        <dialogReference>Check this box if your new .XYZ survey only covers part of the reach and you want any missing pixels filled in with elevations from CSAT's 'Last Surveys\[Reach].tif' raster. Leave unchecked to output only the footprint covered by your new .XYZ file(s).</dialogReference>
+      </param>
+      <param name="csat_last_z" displayname="CSAT Last Survey Raster (Used Only If Filling Gaps)" type="Optional" direction="Input">
+        <dialogReference>Select CSAT's 'Last Surveys\[Reach].tif' file. Wherever your new .XYZ survey has NoData gaps, the tool will patch those cells with the elevation from this CSAT Last Survey raster.</dialogReference>
+      </param>
+      <param name="out_raster" displayname="Output CSAT-Aligned Current Surface (.tif)" type="Required" direction="Output">
+        <dialogReference>Output file path for the newly gridded current bathymetry GeoTIFF (e.g., '...\Current_Bathy_20261022.tif'). Pass this raster into Tool 2 ('Project Future Bathymetry') as your updated starting surface.</dialogReference>
+      </param>
+    </parameters>
+  </tool>
+</metadata>
