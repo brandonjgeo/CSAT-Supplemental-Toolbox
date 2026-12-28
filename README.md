@@ -3,10 +3,6 @@
 ## Purpose
 This toolbox provides a strict **one-way**, read-only graphical interface in **ArcGIS Pro 3.x** for consuming standard **Corps Shoaling Analysis Tool (CSAT v2.6.4)** GeoTIFF outputs (`Last Surveys` and `Shoaling Rates`). It never modifies CSAT `.nc` files or configuration tables.
 
-Both toolbox files in this folder contain the exact same updated code:
-- `CSAT_DecisionSupport_Toolbox_Fork.pyt` (Forked copy)
-- `CSAT_DecisionSupport_Toolbox.pyt` (Primary copy)
-
 ---
 
 ## How to Open and Run in ArcGIS Pro (First Action)
