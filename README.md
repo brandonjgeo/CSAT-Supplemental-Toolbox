@@ -7,8 +7,8 @@ This toolbox provides a strict **one-way**, read-only graphical interface in **A
 
 ## How to Open and Run in ArcGIS Pro (First Action)
 1. Open your project in **ArcGIS Pro**.
-2. In the **Catalog** pane, expand **Toolboxes** (or **Folders** -> `C:\Users\l3et9bjg\Downloads\ShoalingAnalysis_v3`).
-3. If the toolbox is already added to your project, **right-click `CSAT_DecisionSupport_Toolbox_Fork.pyt` (or `CSAT_DecisionSupport_Toolbox.pyt`) and click `Refresh`** so ArcGIS Pro reloads the updated script.
+2. In the **Catalog** pane, expand **Toolboxes**.
+3. If the toolbox is already added to your project, **right-click `CSAT_DecisionSupport_Toolbox.pyt` and click `Refresh`** so ArcGIS Pro reloads the updated script.
 4. Expand the toolbox to run any of the three tools:
    - **1 - Update Current Surface from New .XYZ Survey (Optional)**
    - **2 - Project Future Bathymetry (What-If Dredge Date)**
@@ -36,11 +36,11 @@ This toolbox provides a strict **one-way**, read-only graphical interface in **A
 ---
 
 ## What to Edit (If Needed)
-- All three tools live in `CSAT_DecisionSupport_Toolbox_Fork.pyt` (and `CSAT_DecisionSupport_Toolbox.pyt`).
+- All three tools live in `CSAT_DecisionSupport_Toolbox.pyt`.
 - Default parameter values (such as default `max_edge = 250.0` ft in Tool 1, default `180` days and `10.0 ft/yr` rate cap in Tool 2, or default `-37.0 ft` required depth and `2.0 ft` overdepth in Tool 3) can be adjusted inside each tool class's `getParameterInfo()` method.
 
 ---
 
 ## Recovery Step (If ArcGIS Pro Shows Old Behavior or Locks a File)
-- Right-click `CSAT_DecisionSupport_Toolbox_Fork.pyt` in the ArcGIS Pro **Catalog** pane and click **Refresh**.
+- Right-click `CSAT_DecisionSupport_Toolbox.pyt` in the ArcGIS Pro **Catalog** pane and click **Refresh**.
 - If ArcGIS Pro locks an existing output raster that is currently displayed in an open Map view, either remove that layer from the **Contents** pane or change the last character of the **Output Raster** name (e.g., append `_v2`).
