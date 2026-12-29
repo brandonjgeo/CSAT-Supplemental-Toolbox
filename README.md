@@ -8,7 +8,7 @@ An ArcGIS Pro Python toolbox (`.pyt`) that lets O&M and navigation staff work wi
 
 The toolbox is **read-only toward CSAT**. It only reads CSAT GeoTIFFs and never modifies CSAT NetCDF (`.nc`) files or configuration tables. Everything it writes is a new raster or CSV at a path you choose.
 
-> This is an independent companion to CSAT. It is not developed, distributed, or endorsed by ERDC or USACE.
+> This is an independent companion to CSAT. It is not developed, distributed, or endorsed by ERDC.
 
 ---
 
